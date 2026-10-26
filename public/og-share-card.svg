@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#090d16" />
+      <stop offset="50%" stop-color="#0f172a" />
+      <stop offset="100%" stop-color="#020617" />
+    </linearGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f59e0b" />
+      <stop offset="100%" stop-color="#d97706" />
+    </linearGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="630" fill="url(#bg)" />
+
+  <!-- Accent Border Top/Bottom -->
+  <rect x="0" y="0" width="1200" height="6" fill="url(#gold)" />
+  <rect x="0" y="624" width="1200" height="6" fill="url(#gold)" />
+
+  <!-- Subtle Grid Motif -->
+  <g opacity="0.04" stroke="#ffffff" stroke-width="1">
+    <line x1="0" y1="100" x2="1200" y2="100" />
+    <line x1="0" y1="200" x2="1200" y2="200" />
+    <line x1="0" y1="300" x2="1200" y2="300" />
+    <line x1="0" y1="400" x2="1200" y2="400" />
+    <line x1="0" y1="500" x2="1200" y2="500" />
+    <line x1="200" y1="0" x2="200" y2="630" />
+    <line x1="400" y1="0" x2="400" y2="630" />
+    <line x1="600" y1="0" x2="600" y2="630" />
+    <line x1="800" y1="0" x2="800" y2="630" />
+    <line x1="1000" y1="0" x2="1000" y2="630" />
+  </g>
+
+  <!-- Scales of Justice Icon Group -->
+  <g transform="translate(100, 100)">
+    <rect x="0" y="0" width="84" height="84" rx="16" fill="#1e293b" stroke="#f59e0b" stroke-width="2" />
+    <!-- Scales Icon SVG inside -->
+    <path d="M42 22 L42 62 M24 62 L60 62 M20 30 L42 26 L64 30 M20 30 L12 46 C12 50 28 50 28 46 Z M64 30 L56 46 C56 50 72 50 72 46 Z" 
+          fill="none" stroke="#f59e0b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+
+  <!-- Wordmark & Kicker -->
+  <text x="210" y="135" font-family="system-ui, -apple-system, sans-serif" font-size="20" font-weight="700" letter-spacing="3" fill="#f59e0b" text-transform="uppercase">
+    Independent Legal Documentation Service
+  </text>
+  <text x="210" y="175" font-family="'Playfair Display', Georgia, serif" font-size="44" font-weight="700" fill="#ffffff">
+    Maha Legal Services
+  </text>
+
+  <!-- Main Headline -->
+  <text x="100" y="270" font-family="'Playfair Display', Georgia, serif" font-size="52" font-weight="700" fill="#ffffff" letter-spacing="-0.5">
+    Maharashtra Leave &amp; License
+  </text>
+  <text x="100" y="335" font-family="'Playfair Display', Georgia, serif" font-size="52" font-weight="700" fill="#f59e0b" letter-spacing="-0.5">
+    &amp; Rent Agreement Assistance
+  </text>
+
+  <!-- Description -->
+  <text x="100" y="405" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="400" fill="#94a3b8">
+    Online Drafting · Doorstep Biometric Coordination · Maharashtra Stamp Duty (0.25%)
+  </text>
+
+  <!-- Feature Tags Row -->
+  <g transform="translate(100, 460)">
+    <rect x="0" y="0" width="220" height="50" rx="8" fill="#1e293b" stroke="#334155" />
+    <text x="110" y="31" font-family="system-ui, sans-serif" font-size="16" font-weight="600" fill="#e2e8f0" text-anchor="middle">
+      Mumbai &amp; Suburbs
+    </text>
+
+    <rect x="235" y="0" width="180" height="50" rx="8" fill="#1e293b" stroke="#334155" />
+    <text x="325" y="31" font-family="system-ui, sans-serif" font-size="16" font-weight="600" fill="#e2e8f0" text-anchor="middle">
+      Thane District
+    </text>
+
+    <rect x="430" y="0" width="210" height="50" rx="8" fill="#1e293b" stroke="#334155" />
+    <text x="535" y="31" font-family="system-ui, sans-serif" font-size="16" font-weight="600" fill="#e2e8f0" text-anchor="middle">
+      Vasai-Virar &amp; Palghar
+    </text>
+
+    <rect x="655" y="0" width="230" height="50" rx="8" fill="#065f46" stroke="#059669" />
+    <text x="770" y="31" font-family="system-ui, sans-serif" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">
+      ✓ Verified E-Registration
+    </text>
+  </g>
+
+  <!-- Footer Domain & Notice -->
+  <text x="100" y="575" font-family="system-ui, sans-serif" font-size="16" font-weight="500" fill="#64748b">
+    http://mahalegalservices.site/  ·  Private documentation assistance service. Not a government agency.
+  </text>
+</svg>

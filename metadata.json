@@ -1,0 +1,6 @@
+{
+  "name": "Maha Legal Services",
+  "description": "Private legal documentation and Maharashtra Leave & License and rental agreement assistance service.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

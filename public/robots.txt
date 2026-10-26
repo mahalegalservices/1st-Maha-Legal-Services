@@ -1,0 +1,6 @@
+# Robots.txt for Maha Legal Services (http://mahalegalservices.site)
+User-agent: *
+Allow: /
+
+# Sitemaps
+Sitemap: http://mahalegalservices.site/sitemap.xml
