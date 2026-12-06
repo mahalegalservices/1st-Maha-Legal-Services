@@ -41,9 +41,9 @@ export const FaqPage: React.FC<FaqPageProps> = ({ navigate, onOpenModal }) => {
 
   return (
     <div className="pb-20 space-y-12 sm:space-y-16">
-      <section className="bg-gradient-to-r from-[#22214F] to-[#351A76] text-white py-14 sm:py-20 px-4 sm:px-6 border-b border-[#B8A0FF]/30">
+      <section className="bg-navy text-white py-14 sm:py-20 px-4 sm:px-6 border-b border-blue-soft/30">
         <div className="max-w-4xl mx-auto space-y-4">
-          <span className="text-xs uppercase tracking-widest text-[#B8A0FF] font-bold block">
+          <span className="text-xs uppercase tracking-widest text-blue-soft font-bold block">
             Legal & Procedural Clarifications
           </span>
           <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-white">
@@ -62,22 +62,22 @@ export const FaqPage: React.FC<FaqPageProps> = ({ navigate, onOpenModal }) => {
             return (
               <div
                 key={index}
-                className="bg-white rounded-2xl border border-[#E6E3ED] overflow-hidden shadow-xs hover:border-[#B8A0FF] transition"
+                className="bg-white rounded-2xl border border-line overflow-hidden shadow-xs hover:border-blue-soft transition"
               >
                 <button
                   type="button"
                   onClick={() => setOpenIndex(isOpen ? null : index)}
-                  className="w-full p-5 text-left font-bold text-sm sm:text-base text-[#24243A] flex items-center justify-between gap-4 hover:bg-[#F5F5F7] transition"
+                  className="w-full p-5 text-left font-bold text-sm sm:text-base text-ink flex items-center justify-between gap-4 hover:bg-surface transition"
                 >
                   <span className="flex items-start gap-3">
-                    <HelpCircle className="w-5 h-5 text-[#351A76] shrink-0 mt-0.5" />
+                    <HelpCircle className="w-5 h-5 text-navy shrink-0 mt-0.5" />
                     <span>{faq.question}</span>
                   </span>
-                  <ChevronDown className={`w-5 h-5 text-[#6B6B80] transition-transform shrink-0 ${isOpen ? 'rotate-180 text-[#351A76]' : ''}`} />
+                  <ChevronDown className={`w-5 h-5 text-muted transition-transform shrink-0 ${isOpen ? 'rotate-180 text-navy' : ''}`} />
                 </button>
 
                 {isOpen && (
-                  <div className="px-5 pb-5 pt-1 text-xs sm:text-sm text-[#6B6B80] leading-relaxed border-t border-[#E6E3ED] pl-13">
+                  <div className="px-5 pb-5 pt-1 text-xs sm:text-sm text-muted leading-relaxed border-t border-line pl-13">
                     {faq.answer}
                   </div>
                 )}
@@ -87,7 +87,7 @@ export const FaqPage: React.FC<FaqPageProps> = ({ navigate, onOpenModal }) => {
         </div>
 
         {/* CTA Card */}
-        <div className="mt-12 p-8 sm:p-10 bg-gradient-to-r from-[#22214F] to-[#351A76] rounded-2xl text-white text-center space-y-4 border border-[#B8A0FF]/30">
+        <div className="mt-12 p-8 sm:p-10 bg-navy rounded-2xl text-white text-center space-y-4 border border-blue-soft/30">
           <h2 className="text-xl sm:text-2xl font-bold">Have a Specific Question?</h2>
           <p className="text-xs sm:text-sm text-white/80 max-w-lg mx-auto">
             Our team is available on WhatsApp to answer queries regarding registration fees, society permissions, and doorstep biometric schedules.
@@ -104,7 +104,7 @@ export const FaqPage: React.FC<FaqPageProps> = ({ navigate, onOpenModal }) => {
                   onOpenModal('Leave & License Agreement', 'Maharashtra');
                 }
               }}
-              className="inline-flex items-center gap-2 px-6 py-3 bg-[#FF3154] hover:bg-[#E02646] text-white font-semibold text-xs uppercase tracking-wider rounded-xl shadow-xs transition active:scale-[0.98]"
+              className="inline-flex items-center gap-2 px-6 py-3 bg-brand hover:bg-brand-hover text-white font-semibold text-xs uppercase tracking-wider rounded-xl shadow-xs transition active:scale-[0.98]"
             >
               <MessageSquare className="w-4 h-4 fill-current" />
               <span>Ask on WhatsApp</span>

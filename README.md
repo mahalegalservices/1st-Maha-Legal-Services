@@ -1,14 +1,14 @@
 # Maha Legal Services — Maharashtra Leave & License Documentation Website
 
-Production-ready web platform for **Maha Legal Services** (http://mahalegalservices.site/), an independent private legal documentation and Leave & License agreement assistance provider in Maharashtra, India.
+Web platform for **Maha Legal Services** (https://mahalegalservices.site/), an independent private documentation and Leave & License agreement assistance provider in Maharashtra, India.
 
 ---
 
 ## 1. Quick Setup & Development
 
 ### Prerequisites
-- Node.js (v18+)
-- npm or bun
+- Node.js 24 (matches Netlify production)
+- npm
 
 ### Commands
 ```bash
@@ -21,7 +21,10 @@ npm run dev
 # Lint code for issues
 npm run lint
 
-# Compile and build for production
+# Verify route HTML, canonicals, sitemap and 404 output in a temporary directory
+npm run test:seo
+
+# Compile and prerender the production artifact
 npm run build
 ```
 
@@ -100,13 +103,13 @@ To test events in Google Analytics:
 ## 4. Google Search Console (GSC) Setup
 
 1. Open [Google Search Console](https://search.google.com/search-console).
-2. Choose **Domain Property** (`mahalegalservices.site`) or **URL Prefix** (`http://mahalegalservices.site/`).
+2. Choose **Domain Property** (`mahalegalservices.site`) or **URL Prefix** (`https://mahalegalservices.site/`).
 3. Verification options:
    - **Recommended:** Add a DNS TXT record at your domain registrar (e.g. GoDaddy, Hostinger, Cloudflare).
    - **Alternative:** Add the HTML meta verification tag provided by Google to `index.html`.
 4. Go to **Sitemaps** in the left sidebar:
    - Enter `sitemap.xml` and click **Submit**.
-   - Verify that all canonical URLs (core pages, local SEO landing pages, and the 5,000+ Keyword Programmatic Directory) are discovered with status **Success**.
+   - Confirm the sitemap is read and spot-check important canonical pages in URL Inspection. An accepted sitemap does not guarantee indexing.
 
 ---
 
@@ -129,7 +132,7 @@ To test events in Google Analytics:
 14. `/privacy-policy/` — Privacy Policy (Strict non-storage of Aadhaar biometric data)
 15. `/terms-and-conditions/` — Terms of Service and statutory fee disclaimers
 16. `/disclaimer/` — Non-government disclaimer and independent legal status disclosure
-17. `/keywords/` — 5,000+ Keyword Programmatic SEO Topical Matrix & Maharashtra Jurisdictional Directory
+17. `/keywords/` — Searchable keyword directory (available to visitors, excluded from indexing)
 
 ### Local SEO Landing Pages:
 - `/locations/naigaon-east/` — Naigaon East (VVMC jurisdiction, Juchandra & township complexes)
@@ -142,29 +145,24 @@ To test events in Google Analytics:
 - `/locations/palghar/` — Palghar (Palghar Collectorate & Boisar industrial corridor)
 - `/locations/mumbai/` — Mumbai (BMC Greater Mumbai City & Suburban jurisdictions)
 
-### 5,000+ Keyword Programmatic SEO Matrix (`/keywords/`):
+### Keyword Directory (`/keywords/`):
 - Covers **6,300 long-tail search queries** generated across 35 Maharashtra micromarkets (Mumbai, Thane, Palghar, Navi Mumbai, Pune), 12 core service intents, and 15 qualifying modifier formats.
 - Organized into 6 white-hat topical clusters: E-Registration & Stamp Duty, Doorstep Biometric Verification, Commercial Agreements & GST, Residential Police Verification, Renewal & Expiry, NRI Remote Execution.
 - Includes a live search interface, instant filter tags, and direct one-click WhatsApp intent builders for local citizens and landlords.
 
 ### Technical SEO Assets:
-- `<SEOManager currentPath={path} />` — Centralized component in `src/components/SEOManager.tsx` that dynamically resolves and injects unique `<title>`, `<meta name="description">`, `<link rel="canonical">`, Open Graph (`og:title`, `og:description`, `og:image`, `og:locale`, `og:type`), Twitter cards, and JSON-LD structured data for every route.
-- `applyRouteSEO(path)` & `getRouteSEO(path)` — Helper functions to query and apply route metadata programmatically.
-- `/robots.txt` — Grants full crawler access to public assets and points to `http://mahalegalservices.site/sitemap.xml`.
-- `/sitemap.xml` — Canonical sitemap specifying update frequency and priorities.
-- `JSON-LD Structured Data` — Dynamic injection of `LegalService`, `WebSite`, `BreadcrumbList`, `Service`, and `FAQPage` schemas.
+- `src/routes.ts` is the route manifest for React navigation, the prerenderer, and the sitemap. Build output includes a directory `index.html` for each known route and a `404.html` for unknown requests.
+- `src/components/SEOManager.tsx` shares page titles, descriptions, HTTPS canonicals, Open Graph, Twitter cards, and JSON-LD between initial HTML and client-side navigation.
+- `/robots.txt` points to `https://mahalegalservices.site/sitemap.xml`. The XML is generated during `postbuild` and only includes indexable canonical routes. Empty blog categories and the keyword utility remain accessible without sitemap entries.
+- JSON-LD uses `Organization`, `WebSite`, `BreadcrumbList`, `Service`, `BlogPosting`, and `FAQPage` where applicable.
 
 ---
 
 ## 6. Technical SEO & Production Audit Checklist
 
-- [x] **Canonical URLs**: Every page outputs a self-referencing canonical tag pointing to `http://mahalegalservices.site/`.
-- [x] **Page Titles**: Unique, descriptive titles (under 60 characters) adhering to brand guidelines.
-- [x] **Meta Descriptions**: Unique meta descriptions (120–160 characters) with clear action statements.
-- [x] **Mobile Responsiveness**: Verified layouts on viewport widths from 360px up to 1440px desktop baseline.
-- [x] **Sticky WhatsApp Action**: Mobile floating bar and desktop floating badge.
-- [x] **No Fabricated Information**: No invented phone numbers, fake reviews, or unauthorized government seals.
-- [x] **Accessibility**: Minimum touch targets (44px mobile, 40px desktop), high contrast ratio, visible focus indicators.
-- [x] **Structured Data**: Schema.org JSON-LD dynamically loaded on each page.
-- [x] **Error 404 Routing**: Clean custom 404 handler with fallback navigation links.
-- [x] **5,000+ Keyword Directory**: Accessible via `/keywords/` with live search, localized municipal jurisdiction metadata, and direct WhatsApp enquiry generation.
+- [ ] After deployment approval, keep `npm run build` and `dist` as the Netlify command and publish directory. Keep Pretty URLs enabled and do not add a catch-all `200` rewrite.
+- [ ] Verify every known route is `200` on direct access and refresh, and unknown routes return `404` with the custom error page. Check HTTP/default-host redirects, slash normalization, and retention of campaign query strings on the actual CDN.
+- [ ] Inspect the raw HTML of several page types for title, description, HTTPS canonical, Open Graph and matching breadcrumbs/schema; check the sitemap and `robots.txt` respond `200`.
+- [ ] Recheck the mobile menu and enquiry flows, confirm public business details, verify approved telemetry without personal data, and submit the HTTPS sitemap in Search Console.
+
+See [the SEO audit and implementation report](docs/seo-implementation.md) for testing evidence and launch gates.

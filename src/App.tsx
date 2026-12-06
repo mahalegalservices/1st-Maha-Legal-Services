@@ -8,7 +8,7 @@ import { Header } from './components/Header';
 import { Footer } from './components/Footer';
 import { WhatsAppFloating } from './components/WhatsAppFloating';
 import { EnquiryModal } from './components/EnquiryModal';
-import { SEOManager } from './components/SEOManager';
+import { getRouteSEO, SEOManager } from './components/SEOManager';
 
 // Pages
 import { HomePage } from './pages/HomePage';
@@ -25,16 +25,10 @@ import { KeywordDirectoryPage } from './pages/KeywordDirectoryPage';
 import { NotFoundPage } from './pages/NotFoundPage';
 import { BlogListing } from './components/BlogListing';
 import { BlogArticleView } from './components/BlogArticleView';
-import { getPublishedArticleBySlug } from './data/articles';
+import { matchRoute } from './routes';
 
-export default function App() {
-  const [currentPath, setCurrentPath] = useState<string>(() => {
-    if (typeof window !== 'undefined') {
-      const path = window.location.pathname;
-      return path || '/';
-    }
-    return '/';
-  });
+export default function App({ initialPath = '/' }: { initialPath?: string }) {
+  const [currentPath, setCurrentPath] = useState(initialPath);
 
   const [lang, setLang] = useState<'en' | 'mr' | 'hi'>('en');
   const [modalOpen, setModalOpen] = useState(false);
@@ -52,12 +46,13 @@ export default function App() {
   }, []);
 
   const navigate = (path: string) => {
-    let normalized = path;
-    if (!normalized.startsWith('/')) normalized = `/${normalized}`;
+    const url = new URL(path, window.location.origin);
+    const normalized = matchRoute(url.pathname)?.path ?? url.pathname;
+    const target = `${normalized}${url.search}${url.hash}`;
     
     // Update browser history
-    if (window.location.pathname !== normalized) {
-      window.history.pushState({}, '', normalized);
+    if (target !== `${window.location.pathname}${window.location.search}${window.location.hash}`) {
+      window.history.pushState({}, '', target);
     }
     setCurrentPath(normalized);
     window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
@@ -70,72 +65,46 @@ export default function App() {
     setModalOpen(true);
   };
 
-  // Normalize path for matching (strip trailing slash if length > 1)
-  const cleanPath = currentPath.endsWith('/') && currentPath.length > 1
-    ? currentPath.slice(0, -1)
-    : currentPath;
+  const route = matchRoute(currentPath);
+  const seo = getRouteSEO(route);
 
   // Match routes
   let pageComponent = <NotFoundPage navigate={navigate} />;
 
-  if (cleanPath === '' || cleanPath === '/') {
+  if (route?.kind === 'home') {
     pageComponent = <HomePage navigate={navigate} lang={lang} onOpenModal={handleOpenModal} />;
-  } else if (cleanPath === '/about') {
+  } else if (route?.kind === 'about') {
     pageComponent = <AboutPage navigate={navigate} onOpenModal={handleOpenModal} />;
-  } else if (cleanPath === '/service-areas') {
+  } else if (route?.kind === 'service-areas') {
     pageComponent = <ServiceAreasPage navigate={navigate} onOpenModal={handleOpenModal} />;
-  } else if (cleanPath === '/keywords') {
+  } else if (route?.kind === 'keywords') {
     pageComponent = <KeywordDirectoryPage navigate={navigate} onOpenModal={handleOpenModal} />;
-  } else if (cleanPath === '/contact') {
+  } else if (route?.kind === 'contact') {
     pageComponent = <ContactPage />;
-  } else if (cleanPath === '/faqs') {
+  } else if (route?.kind === 'faqs') {
     pageComponent = <FaqPage navigate={navigate} onOpenModal={handleOpenModal} />;
-  } else if (cleanPath === '/privacy-policy') {
+  } else if (route?.kind === 'privacy') {
     pageComponent = <PrivacyPolicyPage />;
-  } else if (cleanPath === '/terms-and-conditions') {
+  } else if (route?.kind === 'terms') {
     pageComponent = <TermsPage />;
-  } else if (cleanPath === '/disclaimer') {
+  } else if (route?.kind === 'disclaimer') {
     pageComponent = <DisclaimerPage />;
-  } else if (cleanPath === '/blog') {
-    pageComponent = <BlogListing navigate={navigate} onOpenModal={handleOpenModal} />;
-  } else if (cleanPath.startsWith('/blog/category/')) {
-    const cat = cleanPath.replace('/blog/category/', '');
-    pageComponent = <BlogListing navigate={navigate} selectedCategoryKey={cat} onOpenModal={handleOpenModal} />;
-  } else if (cleanPath.startsWith('/blog/')) {
-    const articleSlug = cleanPath.replace('/blog/', '');
-    const article = getPublishedArticleBySlug(articleSlug);
-    if (article) {
-      pageComponent = <BlogArticleView article={article} navigate={navigate} onOpenModal={handleOpenModal} />;
-    } else {
-      pageComponent = <NotFoundPage navigate={navigate} />;
-    }
-  } else if (cleanPath.startsWith('/locations/')) {
-    const slug = cleanPath.replace('/locations/', '');
-    pageComponent = <LocationLandingPage slug={slug} navigate={navigate} onOpenModal={handleOpenModal} />;
-  } else {
-    // Check service pages
-    const serviceSlugs = [
-      'leave-and-license-agreement',
-      'online-rent-agreement',
-      'residential-rent-agreement',
-      'commercial-rent-agreement',
-      'stamp-duty-registration-fees',
-      'e-registration-assistance',
-      'biometric-assistance',
-      'agreement-renewal'
-    ];
-    const matchSlug = serviceSlugs.find(s => cleanPath === `/${s}`);
-    if (matchSlug) {
-      pageComponent = <ServiceDetailPage slug={matchSlug} navigate={navigate} onOpenModal={handleOpenModal} />;
-    }
+  } else if (route?.kind === 'blog' || route?.kind === 'category') {
+    pageComponent = <BlogListing navigate={navigate} selectedCategoryKey={route.kind === 'category' ? route.category.key : undefined} onOpenModal={handleOpenModal} />;
+  } else if (route?.kind === 'article') {
+    pageComponent = <BlogArticleView article={route.article} navigate={navigate} onOpenModal={handleOpenModal} />;
+  } else if (route?.kind === 'location') {
+    pageComponent = <LocationLandingPage slug={route.location.slug} navigate={navigate} onOpenModal={handleOpenModal} />;
+  } else if (route?.kind === 'service') {
+    pageComponent = <ServiceDetailPage slug={route.service.slug} navigate={navigate} onOpenModal={handleOpenModal} />;
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F5F5F7] text-[#24243A] font-sans selection:bg-[#FF3154] selection:text-white">
-      <SEOManager currentPath={currentPath} />
+    <div className="min-h-screen flex flex-col bg-surface text-ink font-sans selection:bg-brand selection:text-white">
+      <SEOManager route={route} />
 
       <Header
-        currentPath={currentPath}
+        currentPath={route?.path ?? '/404.html'}
         navigate={navigate}
         lang={lang}
         setLang={setLang}
@@ -143,13 +112,31 @@ export default function App() {
       />
 
       <main className="flex-1">
+        {route && seo.breadcrumbs && seo.breadcrumbs.length > 1 && (
+          <nav aria-label="Breadcrumb" className="mx-auto max-w-7xl px-4 py-2 text-xs text-muted sm:px-6">
+            <ol className="flex flex-wrap items-center gap-2">
+              {seo.breadcrumbs.map((crumb, index, trail) => (
+                <li key={crumb.url} className="flex items-center gap-2">
+                  {index > 0 && <span aria-hidden="true">/</span>}
+                  {index === trail.length - 1 ? <span aria-current="page">{crumb.name}</span> : (
+                    <a href={crumb.url} className="underline underline-offset-2" onClick={event => {
+                      if (event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+                      event.preventDefault();
+                      navigate(crumb.url);
+                    }}>{crumb.name}</a>
+                  )}
+                </li>
+              ))}
+            </ol>
+          </nav>
+        )}
         {pageComponent}
       </main>
 
       <Footer navigate={navigate} />
 
       <WhatsAppFloating
-        currentPath={currentPath}
+        currentPath={route?.path ?? '/404.html'}
         onOpenModal={handleOpenModal}
       />
 

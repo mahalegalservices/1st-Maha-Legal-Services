@@ -9,7 +9,7 @@ export const BUSINESS_CONFIG = {
   name: "Maha Legal Services",
   shortName: "Maha Legal",
   tagline: "Maharashtra Leave & License and Rental Agreement Assistance",
-  primaryDomain: "http://mahalegalservices.site",
+  primaryDomain: "https://mahalegalservices.site",
   
   // Verified contact phone and WhatsApp number
   whatsappNumber: "919820516670",
