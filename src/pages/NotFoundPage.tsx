@@ -25,28 +25,28 @@ export const NotFoundPage: React.FC<NotFoundProps> = ({ navigate }) => {
       </div>
 
       <div className="flex flex-wrap items-center justify-center gap-3">
-        <button
-          onClick={() => navigate('/')}
+        <a
+          href="/"
           className="inline-flex items-center gap-2 px-6 py-3 bg-[#22214F] hover:bg-[#351A76] text-white font-semibold text-xs uppercase tracking-wider rounded-xl transition"
         >
           <Home className="w-4 h-4" />
           <span>Return Home</span>
-        </button>
+        </a>
 
-        <button
-          onClick={() => navigate('/contact/')}
+        <a
+          href="/contact/"
           className="inline-flex items-center gap-2 px-6 py-3 bg-[#FF3154] hover:bg-[#E02646] text-white font-semibold text-xs uppercase tracking-wider rounded-xl transition"
         >
           <span>Contact Us</span>
-        </button>
+        </a>
 
-        <button
-          onClick={() => navigate('/service-areas/')}
+        <a
+          href="/service-areas/"
           className="inline-flex items-center gap-2 px-6 py-3 bg-white hover:bg-[#F3E8F8] text-[#24243A] border border-[#E6E3ED] font-semibold text-xs uppercase tracking-wider rounded-xl transition"
         >
           <MapPin className="w-4 h-4 text-[#FF3154]" />
           <span>Service Areas</span>
-        </button>
+        </a>
       </div>
 
       {/* Quick Services Navigation */}

@@ -31,7 +31,7 @@ export const BlogListing: React.FC<BlogListingProps> = ({
   selectedCategoryKey,
   onOpenModal 
 }) => {
-  const [activeCategory, setActiveCategory] = useState<string>(selectedCategoryKey || 'all');
+  const activeCategory = selectedCategoryKey ?? 'all';
   const [searchQuery, setSearchQuery] = useState('');
   const [activeView, setActiveView] = useState<'published' | 'inventory'>('published');
 
@@ -69,13 +69,10 @@ export const BlogListing: React.FC<BlogListingProps> = ({
     return BLOG_CATEGORIES.find(c => c.key === activeCategory);
   }, [activeCategory]);
 
-  const handleCategoryClick = (key: string) => {
-    setActiveCategory(key);
-    if (key === 'all') {
-      navigate('/blog/');
-    } else {
-      navigate(`/blog/category/${key}/`);
-    }
+  const handleRouteLink = (event: React.MouseEvent<HTMLAnchorElement>) => {
+    if (event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    navigate(event.currentTarget.pathname);
   };
 
   return (
@@ -83,30 +80,6 @@ export const BlogListing: React.FC<BlogListingProps> = ({
       {/* Container */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        {/* Breadcrumb Navigation */}
-        <nav aria-label="Breadcrumb" className="mb-6 flex items-center gap-2 text-xs sm:text-sm text-[#6B6B80]">
-          <button 
-            onClick={() => navigate('/')} 
-            className="hover:text-[#351A76] transition"
-          >
-            Home
-          </button>
-          <span>/</span>
-          {activeCategory === 'all' ? (
-            <span className="text-[#24243A] font-semibold">Blog & Guides</span>
-          ) : (
-            <>
-              <button 
-                onClick={() => handleCategoryClick('all')} 
-                className="hover:text-[#351A76] transition"
-              >
-                Blog & Guides
-              </button>
-              <span>/</span>
-              <span className="text-[#24243A] font-semibold">{activeCategoryMeta?.name}</span>
-            </>
-          )}
-        </nav>
 
         {/* Header Hero Banner */}
         <div className="bg-gradient-to-r from-[#22214F] to-[#351A76] rounded-3xl p-8 sm:p-12 text-white shadow-xl relative overflow-hidden mb-10 border border-[#B8A0FF]/30">
@@ -216,8 +189,10 @@ export const BlogListing: React.FC<BlogListingProps> = ({
             Filter by Strategic Category
           </div>
           <div className="flex flex-wrap gap-2">
-            <button
-              onClick={() => handleCategoryClick('all')}
+            <a
+              href="/blog/"
+              onClick={handleRouteLink}
+              aria-current={activeCategory === 'all' ? 'page' : undefined}
               className={`px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-medium transition ${
                 activeCategory === 'all'
                   ? 'bg-[#22214F] text-white shadow-xs'
@@ -225,13 +200,15 @@ export const BlogListing: React.FC<BlogListingProps> = ({
               }`}
             >
               All Topics ({BLOG_TOPICS_INVENTORY.length})
-            </button>
+            </a>
             {BLOG_CATEGORIES.map(category => {
               const isSelected = activeCategory === category.key;
               return (
-                <button
+                <a
                   key={category.key}
-                  onClick={() => handleCategoryClick(category.key)}
+                  href={`/blog/category/${category.key}/`}
+                  onClick={handleRouteLink}
+                  aria-current={isSelected ? 'page' : undefined}
                   className={`px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-medium transition flex items-center gap-1.5 ${
                     isSelected
                       ? 'bg-[#351A76] text-white shadow-xs'
@@ -245,7 +222,7 @@ export const BlogListing: React.FC<BlogListingProps> = ({
                   </span>
                   <span>{category.name}</span>
                   <span className="text-[11px] opacity-75">({category.topicsCount})</span>
-                </button>
+                </a>
               );
             })}
           </div>
@@ -272,7 +249,7 @@ export const BlogListing: React.FC<BlogListingProps> = ({
                   Try clearing your search query or switch to the 120+ Topic Master Plan tab to see upcoming topics for this category.
                 </p>
                 <button
-                  onClick={() => { setActiveCategory('all'); setSearchQuery(''); }}
+                  onClick={() => { setSearchQuery(''); navigate('/blog/'); }}
                   className="mt-4 px-4 py-2 bg-[#FF3154] text-white rounded-xl text-sm font-semibold hover:bg-[#E02646]"
                 >
                   Reset Filters
@@ -301,12 +278,13 @@ export const BlogListing: React.FC<BlogListingProps> = ({
 
                         {/* Title */}
                         <h2 className="text-lg font-bold text-[#24243A] group-hover:text-[#351A76] transition leading-snug">
-                          <button
-                            onClick={() => navigate(`/blog/${article.slug}/`)}
-                            className="text-left focus:outline-none"
+                          <a
+                            href={`/blog/${article.slug}/`}
+                            onClick={handleRouteLink}
+                            className="text-left"
                           >
                             {article.title}
-                          </button>
+                          </a>
                         </h2>
 
                         {/* Excerpt */}
@@ -322,6 +300,7 @@ export const BlogListing: React.FC<BlogListingProps> = ({
                           </span>
                           <span className="text-[11px] text-[#6B6B80]">
                             {new Date(article.publishedDate).toLocaleDateString('en-IN', {
+                              timeZone: 'Asia/Kolkata',
                               month: 'short',
                               year: 'numeric'
                             })}
@@ -331,12 +310,13 @@ export const BlogListing: React.FC<BlogListingProps> = ({
 
                       {/* Card Footer Actions */}
                       <div className="px-6 py-3.5 bg-[#F5F5F7] border-t border-[#E6E3ED] flex items-center justify-between">
-                        <button
-                          onClick={() => navigate(`/blog/${article.slug}/`)}
+                        <a
+                          href={`/blog/${article.slug}/`}
+                          onClick={handleRouteLink}
                           className="text-xs font-semibold text-[#351A76] hover:text-[#22214F] flex items-center gap-1 group-hover:gap-1.5 transition-all"
                         >
                           Read Guide <ChevronRight className="w-3.5 h-3.5" />
-                        </button>
+                        </a>
                         <a
                           href={wa.url}
                           target="_blank"

@@ -103,9 +103,9 @@ export const Header: React.FC<HeaderProps> = ({
               e.preventDefault();
               handleLinkClick('/');
             }}
-            className="flex items-center gap-3 group shrink-0"
+            className="flex min-w-0 items-center gap-3 group lg:shrink-0"
           >
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#22214F] to-[#351A76] flex items-center justify-center text-white shadow-sm group-hover:opacity-95 transition">
+            <div className="w-10 h-10 shrink-0 rounded-xl bg-gradient-to-br from-[#22214F] to-[#351A76] flex items-center justify-center text-white shadow-sm group-hover:opacity-95 transition">
               <Scale className="w-5 h-5 text-[#B8A0FF]" />
             </div>
             <div>
@@ -316,8 +316,9 @@ export const Header: React.FC<HeaderProps> = ({
           {/* Mobile Menu Hamburger Button */}
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="lg:hidden p-2 text-[#24243A] hover:text-[#351A76] rounded-xl hover:bg-[#F5F5F7] transition"
+            className="lg:hidden shrink-0 p-2 text-[#24243A] hover:text-[#351A76] rounded-xl hover:bg-[#F5F5F7] transition"
             aria-label="Toggle Navigation Menu"
+            aria-expanded={mobileMenuOpen}
           >
             {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
           </button>

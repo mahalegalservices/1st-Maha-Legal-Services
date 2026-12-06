@@ -66,33 +66,6 @@ export const BlogArticleView: React.FC<BlogArticleViewProps> = ({
     <article className="bg-[#F5F5F7] min-h-screen py-8 sm:py-12">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        {/* Breadcrumb Navigation */}
-        <nav aria-label="Breadcrumb" className="mb-6 flex flex-wrap items-center gap-2 text-xs sm:text-sm text-[#6B6B80]">
-          <button 
-            onClick={() => navigate('/')} 
-            className="hover:text-[#351A76] transition"
-          >
-            Home
-          </button>
-          <span>/</span>
-          <button 
-            onClick={() => navigate('/blog/')} 
-            className="hover:text-[#351A76] transition"
-          >
-            Blog & Guides
-          </button>
-          <span>/</span>
-          <button 
-            onClick={() => navigate(`/blog/category/${article.categoryKey}/`)} 
-            className="hover:text-[#351A76] transition"
-          >
-            Category {article.categoryCode}: {article.categoryName}
-          </button>
-          <span>/</span>
-          <span className="text-[#24243A] font-medium truncate max-w-[200px] sm:max-w-xs">
-            {article.title}
-          </span>
-        </nav>
 
         {/* Back to Blog Button */}
         <button
@@ -116,6 +89,7 @@ export const BlogArticleView: React.FC<BlogArticleViewProps> = ({
               <span className="flex items-center gap-1">
                 <Calendar className="w-3.5 h-3.5 text-[#6B6B80]" />
                 Updated {new Date(article.lastUpdatedDate).toLocaleDateString('en-IN', {
+                  timeZone: 'Asia/Kolkata',
                   day: 'numeric',
                   month: 'short',
                   year: 'numeric'
