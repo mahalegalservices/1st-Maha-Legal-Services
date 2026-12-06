@@ -36,38 +36,38 @@ export const Testimonials: React.FC<TestimonialsProps> = ({ onOpenModal }) => {
   });
 
   return (
-    <section className="bg-white border-y border-[#E6E3ED] py-16 sm:py-20 px-4 sm:px-6">
+    <section className="bg-white border-y border-line py-16 sm:py-20 px-4 sm:px-6">
       <div className="max-w-7xl mx-auto space-y-10">
         {/* Header & Section Title */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-4 border-b border-[#E6E3ED]">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-4 border-b border-line">
           <div className="space-y-2">
             <div className="flex items-center gap-2">
-              <span className="text-xs uppercase tracking-widest text-[#351A76] font-bold block">
+              <span className="text-xs uppercase tracking-widest text-navy font-bold block">
                 Verified Client Feedback
               </span>
-              <span className="text-[#6B6B80]">·</span>
-              <span className="text-xs font-semibold text-[#FF3154] flex items-center gap-1">
+              <span className="text-muted">·</span>
+              <span className="text-xs font-semibold text-brand flex items-center gap-1">
                 <Video className="w-3.5 h-3.5" />
                 <span>Client Video Snippets Available</span>
               </span>
             </div>
-            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#24243A]">
+            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-ink">
               Client Experiences & Process Verification
             </h2>
-            <p className="text-xs sm:text-sm text-[#6B6B80] max-w-2xl leading-relaxed">
+            <p className="text-xs sm:text-sm text-muted max-w-2xl leading-relaxed">
               Authentic accounts from property owners, tenants, and commercial businesses across Maharashtra on how our Leave & License documentation assistance simplified their registration.
             </p>
           </div>
 
           {/* Segmented Filter Buttons */}
-          <div className="flex items-center gap-1.5 p-1 bg-[#F5F5F7] rounded-xl self-start md:self-auto overflow-x-auto max-w-full border border-[#E6E3ED]">
+          <div className="flex items-center gap-1.5 p-1 bg-surface rounded-xl self-start md:self-auto overflow-x-auto max-w-full border border-line">
             <button
               type="button"
               onClick={() => setActiveFilter('all')}
               className={`px-3 py-1.5 text-xs font-semibold rounded-lg transition whitespace-nowrap ${
                 activeFilter === 'all'
-                  ? 'bg-white text-[#24243A] shadow-xs'
-                  : 'text-[#6B6B80] hover:text-[#24243A]'
+                  ? 'bg-white text-ink shadow-xs'
+                  : 'text-muted hover:text-ink'
               }`}
             >
               All Feedback
@@ -77,8 +77,8 @@ export const Testimonials: React.FC<TestimonialsProps> = ({ onOpenModal }) => {
               onClick={() => setActiveFilter('video')}
               className={`flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg transition whitespace-nowrap ${
                 activeFilter === 'video'
-                  ? 'bg-[#351A76] text-white shadow-xs'
-                  : 'text-[#6B6B80] hover:text-[#24243A]'
+                  ? 'bg-navy text-white shadow-xs'
+                  : 'text-muted hover:text-ink'
               }`}
             >
               <Video className="w-3.5 h-3.5" />
@@ -89,8 +89,8 @@ export const Testimonials: React.FC<TestimonialsProps> = ({ onOpenModal }) => {
               onClick={() => setActiveFilter('residential')}
               className={`px-3 py-1.5 text-xs font-semibold rounded-lg transition whitespace-nowrap ${
                 activeFilter === 'residential'
-                  ? 'bg-white text-[#24243A] shadow-xs'
-                  : 'text-[#6B6B80] hover:text-[#24243A]'
+                  ? 'bg-white text-ink shadow-xs'
+                  : 'text-muted hover:text-ink'
               }`}
             >
               Property Owners
@@ -100,8 +100,8 @@ export const Testimonials: React.FC<TestimonialsProps> = ({ onOpenModal }) => {
               onClick={() => setActiveFilter('tenant')}
               className={`px-3 py-1.5 text-xs font-semibold rounded-lg transition whitespace-nowrap ${
                 activeFilter === 'tenant'
-                  ? 'bg-white text-[#24243A] shadow-xs'
-                  : 'text-[#6B6B80] hover:text-[#24243A]'
+                  ? 'bg-white text-ink shadow-xs'
+                  : 'text-muted hover:text-ink'
               }`}
             >
               Tenants & NOCs
@@ -111,8 +111,8 @@ export const Testimonials: React.FC<TestimonialsProps> = ({ onOpenModal }) => {
               onClick={() => setActiveFilter('commercial')}
               className={`px-3 py-1.5 text-xs font-semibold rounded-lg transition whitespace-nowrap ${
                 activeFilter === 'commercial'
-                  ? 'bg-white text-[#24243A] shadow-xs'
-                  : 'text-[#6B6B80] hover:text-[#24243A]'
+                  ? 'bg-white text-ink shadow-xs'
+                  : 'text-muted hover:text-ink'
               }`}
             >
               Commercial & Renewals
@@ -127,37 +127,37 @@ export const Testimonials: React.FC<TestimonialsProps> = ({ onOpenModal }) => {
               key={item.id}
               className={`bg-white rounded-2xl border transition-all duration-200 flex flex-col justify-between group overflow-hidden ${
                 item.videoSnippet 
-                  ? 'border-[#B8A0FF] shadow-xs hover:border-[#351A76] hover:shadow-md' 
-                  : 'border-[#E6E3ED] shadow-xs hover:border-[#B8A0FF] hover:shadow-sm'
+                  ? 'border-blue-soft shadow-xs hover:border-navy hover:shadow-md'
+                  : 'border-line shadow-xs hover:border-blue-soft hover:shadow-sm'
               }`}
             >
               {/* Optional Video Snippet Preview Banner */}
               {item.videoSnippet && (
                 <div 
                   onClick={() => setSelectedVideo(item)}
-                  className="relative aspect-[16/9] w-full bg-[#22214F] cursor-pointer overflow-hidden group/video flex flex-col justify-between p-3.5 select-none"
+                  className="relative aspect-[16/9] w-full bg-navy cursor-pointer overflow-hidden group/video flex flex-col justify-between p-3.5 select-none"
                 >
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#22214F] via-[#22214F]/90 to-[#351A76] opacity-95 group-hover/video:scale-105 transition-transform duration-500" />
-                  <div className="absolute inset-0 opacity-10 bg-[radial-gradient(#B8A0FF_1px,transparent_1px)] [background-size:16px_16px]" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-navy via-navy/90 to-navy opacity-95 group-hover/video:scale-105 transition-transform duration-500" />
+                  <div className="absolute inset-0 opacity-10 brand-grid [background-size:16px_16px]" />
 
                   {/* Top Bar inside preview */}
                   <div className="relative z-10 flex items-center justify-between text-[11px] text-white">
-                    <span className="flex items-center gap-1 font-semibold text-[#B8A0FF]">
+                    <span className="flex items-center gap-1 font-semibold text-blue-soft">
                       <Video className="w-3.5 h-3.5" />
                       <span>Video Snippet</span>
                     </span>
                     <span className="flex items-center gap-1 font-mono text-white/80 bg-black/50 px-2 py-0.5 rounded text-[10px]">
-                      <Clock className="w-3 h-3 text-[#B8A0FF]" />
+                      <Clock className="w-3 h-3 text-blue-soft" />
                       <span>{item.videoSnippet.duration}</span>
                     </span>
                   </div>
 
                   {/* Central Play Button */}
                   <div className="relative z-10 flex flex-col items-center justify-center my-auto">
-                    <div className="w-12 h-12 rounded-full bg-[#FF3154] text-white flex items-center justify-center shadow-lg group-hover/video:scale-110 group-hover/video:bg-[#E02646] transition-all duration-200">
+                    <div className="w-12 h-12 rounded-full bg-brand text-white flex items-center justify-center shadow-lg group-hover/video:scale-110 group-hover/video:bg-brand-hover transition-all duration-200">
                       <Play className="w-5 h-5 fill-current translate-x-0.5" />
                     </div>
-                    <span className="text-[11px] font-semibold text-white mt-2 drop-shadow-sm group-hover/video:text-[#B8A0FF] transition-colors">
+                    <span className="text-[11px] font-semibold text-white mt-2 drop-shadow-sm group-hover/video:text-blue-soft transition-colors">
                       Watch Client Story
                     </span>
                   </div>
@@ -172,23 +172,23 @@ export const Testimonials: React.FC<TestimonialsProps> = ({ onOpenModal }) => {
               {/* Text Card Body */}
               <div className="p-6 space-y-4">
                 {/* Upper Metadata */}
-                <div className="flex items-center justify-between text-[11px] text-[#6B6B80] pb-3 border-b border-[#E6E3ED]">
-                  <div className="flex items-center gap-1.5 text-[#351A76] font-semibold truncate">
-                    <MapPin className="w-3.5 h-3.5 text-[#FF3154] shrink-0" />
+                <div className="flex items-center justify-between text-[11px] text-muted pb-3 border-b border-line">
+                  <div className="flex items-center gap-1.5 text-navy font-semibold truncate">
+                    <MapPin className="w-3.5 h-3.5 text-brand shrink-0" />
                     <span className="truncate">{item.locality}</span>
                   </div>
-                  <span className="shrink-0 text-[#6B6B80]">{item.date}</span>
+                  <span className="shrink-0 text-muted">{item.date}</span>
                 </div>
 
                 {/* Scenario Kicker */}
-                <div className="text-xs font-semibold text-[#24243A] leading-snug">
+                <div className="text-xs font-semibold text-ink leading-snug">
                   {item.scenario}
                 </div>
 
                 {/* Quote Body */}
                 <div className="relative">
-                  <Quote className="w-5 h-5 text-[#B8A0FF]/30 absolute -top-1 -left-1 stroke-1 pointer-events-none" />
-                  <p className="text-xs text-[#6B6B80] leading-relaxed pl-4 italic">
+                  <Quote className="w-5 h-5 text-blue-soft/30 absolute -top-1 -left-1 stroke-1 pointer-events-none" />
+                  <p className="text-xs text-muted leading-relaxed pl-4 italic">
                     "{item.feedbackText}"
                   </p>
                 </div>
@@ -198,7 +198,7 @@ export const Testimonials: React.FC<TestimonialsProps> = ({ onOpenModal }) => {
                   <button
                     type="button"
                     onClick={() => setSelectedVideo(item)}
-                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#FF3154] hover:text-[#E02646] hover:underline pt-1"
+                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-brand hover:text-brand-hover hover:underline pt-1"
                   >
                     <Play className="w-3.5 h-3.5 fill-current" />
                     <span>Watch video verification ({item.videoSnippet.duration}) →</span>
@@ -208,13 +208,13 @@ export const Testimonials: React.FC<TestimonialsProps> = ({ onOpenModal }) => {
 
               {/* Author & Verification Footer */}
               <div className="p-6 pt-0 mt-auto">
-                <div className="pt-4 border-t border-[#E6E3ED] flex items-center justify-between">
+                <div className="pt-4 border-t border-line flex items-center justify-between">
                   <div>
-                    <h4 className="text-xs font-bold text-[#24243A]">{item.clientName}</h4>
-                    <div className="text-[11px] text-[#6B6B80] flex items-center gap-1.5 mt-0.5">
+                    <h4 className="text-xs font-bold text-ink">{item.clientName}</h4>
+                    <div className="text-[11px] text-muted flex items-center gap-1.5 mt-0.5">
                       <span>{item.clientRole}</span>
-                      <span aria-hidden="true" className="text-[#6B6B80]/40">·</span>
-                      <span className="text-[#6B6B80] font-medium">{item.tenure}</span>
+                      <span aria-hidden="true" className="text-muted/40">·</span>
+                      <span className="text-muted font-medium">{item.tenure}</span>
                     </div>
                   </div>
 
@@ -229,13 +229,13 @@ export const Testimonials: React.FC<TestimonialsProps> = ({ onOpenModal }) => {
         </div>
 
         {/* Bottom Banner with Verification Notice & Call to Action */}
-        <div className="p-6 sm:p-8 bg-[#F5F5F7] rounded-2xl border border-[#E6E3ED] flex flex-col md:flex-row items-center justify-between gap-6">
+        <div className="p-6 sm:p-8 bg-surface rounded-2xl border border-line flex flex-col md:flex-row items-center justify-between gap-6">
           <div className="space-y-1.5 text-center md:text-left">
-            <div className="flex items-center justify-center md:justify-start gap-2 text-xs font-bold text-[#24243A]">
+            <div className="flex items-center justify-center md:justify-start gap-2 text-xs font-bold text-ink">
               <ShieldCheck className="w-4 h-4 text-emerald-600" />
               <span>Transparent, Compliant Documentation Standards</span>
             </div>
-            <p className="text-xs text-[#6B6B80] max-w-2xl leading-relaxed">
+            <p className="text-xs text-muted max-w-2xl leading-relaxed">
               Every rental agreement is drafted in alignment with Maharashtra Rent Control Act rules, with transparent stamp duty calculations and appointment coordination.
             </p>
           </div>
@@ -244,7 +244,7 @@ export const Testimonials: React.FC<TestimonialsProps> = ({ onOpenModal }) => {
             <button
               type="button"
               onClick={() => onOpenModal('Leave & License Agreement', 'Maharashtra')}
-              className="inline-flex items-center gap-2 px-5 py-3 bg-[#FF3154] hover:bg-[#E02646] text-white font-semibold text-xs rounded-xl shadow-xs transition active:scale-[0.98]"
+              className="inline-flex items-center gap-2 px-5 py-3 bg-brand hover:bg-brand-hover text-white font-semibold text-xs rounded-xl shadow-xs transition active:scale-[0.98]"
             >
               <span>Get Agreement Assistance</span>
               <ChevronRight className="w-3.5 h-3.5" />

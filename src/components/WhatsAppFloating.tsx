@@ -43,7 +43,7 @@ export const WhatsAppFloating: React.FC<WhatsAppFloatingProps> = ({ currentPath,
       {/* Desktop Floating Action Button (bottom-right) */}
       <aside aria-label="WhatsApp enquiry options" className="fixed bottom-6 right-6 z-40 hidden md:flex flex-col items-end gap-2">
         {showTooltip && (
-          <div className="bg-[#22214F] text-white text-xs py-2 px-3.5 rounded-xl shadow-xl border border-[#B8A0FF]/30 flex items-center gap-2 max-w-xs animate-in slide-in-from-bottom-2">
+          <div className="bg-navy text-white text-xs py-2 px-3.5 rounded-xl shadow-xl border border-blue-soft/30 flex items-center gap-2 max-w-xs animate-in slide-in-from-bottom-2">
             <span>Need quick rent agreement assistance?</span>
             <button
               onClick={() => setShowTooltip(false)}
@@ -61,7 +61,7 @@ export const WhatsAppFloating: React.FC<WhatsAppFloatingProps> = ({ currentPath,
           rel={isConfigured ? "noopener noreferrer" : undefined}
           onClick={handleClick}
           aria-label="Chat with Maha Legal Services on WhatsApp"
-          className="group flex items-center gap-2.5 bg-[#FF3154] hover:bg-[#E02646] text-white px-5 py-3 rounded-full shadow-lg hover:shadow-xl transition-all duration-200 transform hover:-translate-y-0.5 focus:outline-none focus:ring-2 focus:ring-[#FF3154] focus:ring-offset-2"
+          className="group flex items-center gap-2.5 bg-brand hover:bg-brand-hover text-white px-5 py-3 rounded-full shadow-lg hover:shadow-xl transition-all duration-200 transform hover:-translate-y-0.5 focus:outline-none focus:ring-2 focus:ring-brand focus:ring-offset-2"
         >
           <div className="w-5 h-5 flex items-center justify-center">
             <MessageSquare className="w-5 h-5 fill-current" />
@@ -71,11 +71,11 @@ export const WhatsAppFloating: React.FC<WhatsAppFloatingProps> = ({ currentPath,
       </aside>
 
       {/* Mobile Sticky Bottom Floating Bar (<= 15% mobile viewport cap) */}
-      <aside aria-label="Mobile quick actions" className="fixed bottom-0 left-0 right-0 z-40 md:hidden bg-white/95 backdrop-blur-md border-t border-[#E6E3ED] p-2.5 px-4 shadow-[0_-4px_12px_rgba(0,0,0,0.06)]">
+      <aside aria-label="Mobile quick actions" className="fixed bottom-0 left-0 right-0 z-40 md:hidden bg-white/95 backdrop-blur-md border-t border-line p-2.5 px-4 shadow-[0_-4px_12px_rgba(0,0,0,0.06)]">
         <div className="grid grid-cols-2 gap-2 max-w-md mx-auto">
           <button
             onClick={() => onOpenModal()}
-            className="flex items-center justify-center gap-2 py-3 px-3 rounded-xl border border-[#E6E3ED] bg-white text-[#24243A] text-xs font-semibold active:bg-[#F5F5F7] transition"
+            className="flex items-center justify-center gap-2 py-3 px-3 rounded-xl border border-line bg-white text-ink text-xs font-semibold active:bg-surface transition"
           >
             <span>Book Appointment</span>
           </button>
@@ -85,7 +85,7 @@ export const WhatsAppFloating: React.FC<WhatsAppFloatingProps> = ({ currentPath,
             target={isConfigured ? "_blank" : undefined}
             rel={isConfigured ? "noopener noreferrer" : undefined}
             onClick={handleClick}
-            className="flex items-center justify-center gap-1.5 py-3 px-3 rounded-xl bg-[#FF3154] hover:bg-[#E02646] text-white text-xs font-semibold shadow-xs active:scale-[0.98] transition"
+            className="flex items-center justify-center gap-1.5 py-3 px-3 rounded-xl bg-brand hover:bg-brand-hover text-white text-xs font-semibold shadow-xs active:scale-[0.98] transition"
           >
             <MessageSquare className="w-4 h-4 fill-current" />
             <span>WhatsApp Enquiry</span>

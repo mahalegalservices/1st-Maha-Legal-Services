@@ -14,14 +14,14 @@ export const Footer: React.FC<FooterProps> = ({ navigate }) => {
   };
 
   return (
-    <footer className="bg-[#22214F] text-white/80 border-t border-[#351A76] text-sm">
+    <footer className="bg-navy text-white/80 border-t border-navy text-sm">
       {/* Upper Main Footer Grid */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-12 lg:py-16">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-12">
           {/* Brand & Identity Column */}
           <div className="lg:col-span-4 space-y-4">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-[#351A76] border border-[#B8A0FF]/40 flex items-center justify-center text-[#B8A0FF]">
+              <div className="w-10 h-10 rounded-xl bg-navy border border-blue-soft/40 flex items-center justify-center text-blue-soft">
                 <Scale className="w-5 h-5" />
               </div>
               <span className="text-xl font-bold tracking-tight text-white">
@@ -31,8 +31,8 @@ export const Footer: React.FC<FooterProps> = ({ navigate }) => {
             <p className="text-xs text-white/70 leading-relaxed">
               Professional private assistance with Maharashtra Leave & License documentation, e-registration coordination, biometric appointment scheduling, and statutory stamp duty guidance.
             </p>
-            <div className="p-3.5 bg-[#351A76]/60 rounded-xl border border-[#B8A0FF]/30 text-xs text-white/80 space-y-1.5">
-              <div className="flex items-center gap-2 text-[#B8A0FF] font-semibold text-[11px] uppercase tracking-wider">
+            <div className="p-3.5 bg-navy/60 rounded-xl border border-blue-soft/30 text-xs text-white/80 space-y-1.5">
+              <div className="flex items-center gap-2 text-blue-soft font-semibold text-[11px] uppercase tracking-wider">
                 <ShieldAlert className="w-3.5 h-3.5 shrink-0" />
                 <span>Independent Service Status</span>
               </div>
@@ -56,7 +56,7 @@ export const Footer: React.FC<FooterProps> = ({ navigate }) => {
                     className="text-white/70 hover:text-white transition flex items-center justify-between group"
                   >
                     <span>{svc.shortTitle}</span>
-                    <ArrowUpRight className="w-3 h-3 opacity-0 group-hover:opacity-100 transition-opacity text-[#B8A0FF]" />
+                    <ArrowUpRight className="w-3 h-3 opacity-0 group-hover:opacity-100 transition-opacity text-blue-soft" />
                   </a>
                 </li>
               ))}
@@ -72,7 +72,7 @@ export const Footer: React.FC<FooterProps> = ({ navigate }) => {
               <a
                 href="/service-areas/"
                 onClick={(e) => handleLink('/service-areas/', e)}
-                className="text-[11px] text-[#B8A0FF] hover:underline"
+                className="text-[11px] text-blue-soft hover:underline"
               >
                 All Areas
               </a>
@@ -85,7 +85,7 @@ export const Footer: React.FC<FooterProps> = ({ navigate }) => {
                   onClick={(e) => handleLink(loc.path, e)}
                   className="text-white/70 hover:text-white transition flex items-center gap-1 truncate py-0.5"
                 >
-                  <MapPin className="w-2.5 h-2.5 text-[#FF3154] shrink-0" />
+                  <MapPin className="w-2.5 h-2.5 text-brand shrink-0" />
                   <span className="truncate">{loc.name}</span>
                 </a>
               ))}
@@ -102,11 +102,11 @@ export const Footer: React.FC<FooterProps> = ({ navigate }) => {
             </h4>
             <div className="space-y-2 text-xs text-white/70">
               <div className="flex items-start gap-2">
-                <Mail className="w-3.5 h-3.5 text-[#B8A0FF] shrink-0 mt-0.5" />
+                <Mail className="w-3.5 h-3.5 text-blue-soft shrink-0 mt-0.5" />
                 <span className="break-all">{BUSINESS_CONFIG.email}</span>
               </div>
               <div className="flex items-start gap-2">
-                <Phone className="w-3.5 h-3.5 text-[#B8A0FF] shrink-0 mt-0.5" />
+                <Phone className="w-3.5 h-3.5 text-blue-soft shrink-0 mt-0.5" />
                 <span>{BUSINESS_CONFIG.phoneDisplay}</span>
               </div>
               <div className="pt-2 text-[11px] text-white/60">
@@ -119,7 +119,7 @@ export const Footer: React.FC<FooterProps> = ({ navigate }) => {
       </div>
 
       {/* Statutory & Legal Disclaimer Bar */}
-      <div className="bg-[#1B1A3F] border-t border-white/10 py-5 px-4 sm:px-6 text-[11px] text-white/60">
+      <div className="bg-navy-deep border-t border-white/10 py-5 px-4 sm:px-6 text-[11px] text-white/60">
         <div className="max-w-7xl mx-auto space-y-2">
           <p className="leading-relaxed">
             <strong>Statutory Disclaimer:</strong> Maha Legal Services provides independent procedural documentation, drafting, and coordination assistance for Maharashtra Leave & License agreements. We are not a government body, sub-registrar office, or law firm. All official stamp duty and registration fees are statutory government levies paid directly to the Government of Maharashtra via GRAS / IGR Maharashtra portal. No legal outcome, court representation, or guaranteed government processing speed is promised. For contentious legal disputes or tenancy litigation, consult an advocate registered with the Bar Council of Maharashtra and Goa.
@@ -128,7 +128,7 @@ export const Footer: React.FC<FooterProps> = ({ navigate }) => {
       </div>
 
       {/* Bottom Copyright & Policy Links */}
-      <div className="bg-[#161533] py-4 px-4 sm:px-6 text-xs text-white/60">
+      <div className="bg-navy-deep py-4 px-4 sm:px-6 text-xs text-white/60">
         <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
           <div>
             © <span suppressHydrationWarning>{new Date().getFullYear()}</span> {BUSINESS_CONFIG.name}. All rights reserved.
@@ -162,7 +162,7 @@ export const Footer: React.FC<FooterProps> = ({ navigate }) => {
             <a
               href="/blog/"
               onClick={(e) => handleLink('/blog/', e)}
-              className="text-[#B8A0FF] hover:text-white font-semibold transition"
+              className="text-blue-soft hover:text-white font-semibold transition"
             >
               Blog & 120+ Guides
             </a>

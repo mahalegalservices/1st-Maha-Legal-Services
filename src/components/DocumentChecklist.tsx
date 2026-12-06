@@ -37,32 +37,32 @@ export const DocumentChecklist: React.FC = () => {
   };
 
   return (
-    <div className="bg-white rounded-2xl border border-[#E6E3ED] shadow-xs p-6 sm:p-8 my-8">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-6 border-b border-[#E6E3ED] gap-4">
+    <div className="bg-white rounded-2xl border border-line shadow-xs p-6 sm:p-8 my-8">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-6 border-b border-line gap-4">
         <div>
-          <span className="text-xs uppercase tracking-widest text-[#351A76] font-bold block mb-1">
+          <span className="text-xs uppercase tracking-widest text-navy font-bold block mb-1">
             Preparation Guide
           </span>
-          <h3 className="text-xl sm:text-2xl font-bold text-[#24243A]">Required Documents Checklist</h3>
-          <p className="text-sm text-[#6B6B80] mt-1">Review the documents needed before starting your e-registration.</p>
+          <h3 className="text-xl sm:text-2xl font-bold text-ink">Required Documents Checklist</h3>
+          <p className="text-sm text-muted mt-1">Review the documents needed before starting your e-registration.</p>
         </div>
         <button
           onClick={handleCopy}
-          className="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold rounded-xl border border-[#E6E3ED] hover:bg-[#F3E8F8] text-[#24243A] transition self-start sm:self-auto"
+          className="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold rounded-xl border border-line hover:bg-blue-ice text-ink transition self-start sm:self-auto"
         >
-          {copied ? <Check className="w-4 h-4 text-emerald-600" /> : <Copy className="w-4 h-4 text-[#6B6B80]" />}
+          {copied ? <Check className="w-4 h-4 text-emerald-600" /> : <Copy className="w-4 h-4 text-muted" />}
           <span>{copied ? 'Checklist Copied!' : 'Copy Full Checklist'}</span>
         </button>
       </div>
 
       {/* Tabs */}
-      <div className="flex border-b border-[#E6E3ED] mt-6 gap-2 sm:gap-6 overflow-x-auto">
+      <div className="flex border-b border-line mt-6 gap-2 sm:gap-6 overflow-x-auto">
         <button
           onClick={() => setActiveTab('landlord')}
           className={`flex items-center gap-2 pb-3 text-sm font-semibold border-b-2 transition whitespace-nowrap ${
             activeTab === 'landlord'
-              ? 'border-[#351A76] text-[#351A76]'
-              : 'border-transparent text-[#6B6B80] hover:text-[#24243A]'
+              ? 'border-navy text-navy'
+              : 'border-transparent text-muted hover:text-ink'
           }`}
         >
           <UserCheck className="w-4 h-4" />
@@ -73,8 +73,8 @@ export const DocumentChecklist: React.FC = () => {
           onClick={() => setActiveTab('tenant')}
           className={`flex items-center gap-2 pb-3 text-sm font-semibold border-b-2 transition whitespace-nowrap ${
             activeTab === 'tenant'
-              ? 'border-[#351A76] text-[#351A76]'
-              : 'border-transparent text-[#6B6B80] hover:text-[#24243A]'
+              ? 'border-navy text-navy'
+              : 'border-transparent text-muted hover:text-ink'
           }`}
         >
           <FileText className="w-4 h-4" />
@@ -85,8 +85,8 @@ export const DocumentChecklist: React.FC = () => {
           onClick={() => setActiveTab('witnesses')}
           className={`flex items-center gap-2 pb-3 text-sm font-semibold border-b-2 transition whitespace-nowrap ${
             activeTab === 'witnesses'
-              ? 'border-[#351A76] text-[#351A76]'
-              : 'border-transparent text-[#6B6B80] hover:text-[#24243A]'
+              ? 'border-navy text-navy'
+              : 'border-transparent text-muted hover:text-ink'
           }`}
         >
           <Users className="w-4 h-4" />
@@ -97,11 +97,11 @@ export const DocumentChecklist: React.FC = () => {
       {/* Items */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-6">
         {checklistData[activeTab].map((item) => (
-          <div key={item.id} className="p-4 rounded-xl bg-[#F5F5F7] border border-[#E6E3ED] flex items-start gap-3">
-            <CheckSquare className="w-4 h-4 text-[#FF3154] shrink-0 mt-0.5" />
+          <div key={item.id} className="p-4 rounded-xl bg-surface border border-line flex items-start gap-3">
+            <CheckSquare className="w-4 h-4 text-brand shrink-0 mt-0.5" />
             <div>
-              <h4 className="text-xs font-bold text-[#24243A]">{item.title}</h4>
-              <p className="text-[11px] text-[#6B6B80] mt-1 leading-relaxed">{item.desc}</p>
+              <h4 className="text-xs font-bold text-ink">{item.title}</h4>
+              <p className="text-[11px] text-muted mt-1 leading-relaxed">{item.desc}</p>
             </div>
           </div>
         ))}

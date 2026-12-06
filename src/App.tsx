@@ -100,7 +100,7 @@ export default function App({ initialPath = '/' }: { initialPath?: string }) {
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F5F5F7] text-[#24243A] font-sans selection:bg-[#FF3154] selection:text-white">
+    <div className="min-h-screen flex flex-col bg-surface text-ink font-sans selection:bg-brand selection:text-white">
       <SEOManager route={route} />
 
       <Header
@@ -113,7 +113,7 @@ export default function App({ initialPath = '/' }: { initialPath?: string }) {
 
       <main className="flex-1">
         {route && seo.breadcrumbs && seo.breadcrumbs.length > 1 && (
-          <nav aria-label="Breadcrumb" className="mx-auto max-w-7xl px-4 py-2 text-xs text-[#6B6B80] sm:px-6">
+          <nav aria-label="Breadcrumb" className="mx-auto max-w-7xl px-4 py-2 text-xs text-muted sm:px-6">
             <ol className="flex flex-wrap items-center gap-2">
               {seo.breadcrumbs.map((crumb, index, trail) => (
                 <li key={crumb.url} className="flex items-center gap-2">

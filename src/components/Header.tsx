@@ -53,38 +53,38 @@ export const Header: React.FC<HeaderProps> = ({
   };
 
   return (
-    <header className="sticky top-0 z-40 bg-white border-b border-[#E6E3ED] shadow-xs">
+    <header className="sticky top-0 z-40 bg-white border-b border-line shadow-xs">
       {/* Top Banner: Independent Legal Notice & Language Selection */}
-      <div className="bg-[#22214F] text-white/90 text-xs py-1.5 px-4 sm:px-6">
+      <div className="bg-navy text-white/90 text-xs py-1.5 px-4 sm:px-6">
         <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-1.5">
           <div className="flex items-center gap-2 text-center sm:text-left">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#B8A0FF] shrink-0 hidden sm:inline-block" />
+            <span className="w-1.5 h-1.5 rounded-full bg-blue-soft shrink-0 hidden sm:inline-block" />
             <span className="text-[11px] sm:text-xs text-white/80">
-              <strong className="text-[#B8A0FF] font-semibold">Independent Service:</strong> {t.quickNotice}
+              <strong className="text-blue-soft font-semibold">Independent Service:</strong> {t.quickNotice}
             </span>
           </div>
 
           <div className="flex items-center gap-3">
             {/* Language Selector */}
             <div className="flex items-center gap-1.5 text-[11px]">
-              <Globe className="w-3.5 h-3.5 text-[#B8A0FF]" />
+              <Globe className="w-3.5 h-3.5 text-blue-soft" />
               <button
                 onClick={() => setLang('en')}
-                className={`px-2 py-0.5 rounded transition ${lang === 'en' ? 'bg-[#351A76] text-white font-semibold' : 'text-white/70 hover:text-white'}`}
+                className={`px-2 py-0.5 rounded transition ${lang === 'en' ? 'bg-navy text-white font-semibold' : 'text-white/70 hover:text-white'}`}
               >
                 English
               </button>
               <span className="text-white/30">·</span>
               <button
                 onClick={() => setLang('mr')}
-                className={`px-2 py-0.5 rounded transition ${lang === 'mr' ? 'bg-[#351A76] text-white font-semibold' : 'text-white/70 hover:text-white'}`}
+                className={`px-2 py-0.5 rounded transition ${lang === 'mr' ? 'bg-navy text-white font-semibold' : 'text-white/70 hover:text-white'}`}
               >
                 मराठी
               </button>
               <span className="text-white/30">·</span>
               <button
                 onClick={() => setLang('hi')}
-                className={`px-2 py-0.5 rounded transition ${lang === 'hi' ? 'bg-[#351A76] text-white font-semibold' : 'text-white/70 hover:text-white'}`}
+                className={`px-2 py-0.5 rounded transition ${lang === 'hi' ? 'bg-navy text-white font-semibold' : 'text-white/70 hover:text-white'}`}
               >
                 हिन्दी
               </button>
@@ -105,14 +105,14 @@ export const Header: React.FC<HeaderProps> = ({
             }}
             className="flex min-w-0 items-center gap-3 group lg:shrink-0"
           >
-            <div className="w-10 h-10 shrink-0 rounded-xl bg-gradient-to-br from-[#22214F] to-[#351A76] flex items-center justify-center text-white shadow-sm group-hover:opacity-95 transition">
-              <Scale className="w-5 h-5 text-[#B8A0FF]" />
+            <div className="w-10 h-10 shrink-0 rounded-xl bg-navy flex items-center justify-center text-white shadow-sm group-hover:opacity-95 transition">
+              <Scale className="w-5 h-5 text-blue-soft" />
             </div>
             <div>
-              <div className="text-lg sm:text-xl font-bold tracking-tight text-[#24243A] flex items-center gap-1.5">
+              <div className="text-lg sm:text-xl font-bold tracking-tight text-ink flex items-center gap-1.5">
                 <span>{BUSINESS_CONFIG.name}</span>
               </div>
-              <p className="text-[11px] text-[#6B6B80] tracking-wide uppercase font-medium">
+              <p className="text-[11px] text-muted tracking-wide uppercase font-medium">
                 Maharashtra Leave & License Assistance
               </p>
             </div>
@@ -127,7 +127,7 @@ export const Header: React.FC<HeaderProps> = ({
                 handleLinkClick('/');
               }}
               className={`px-3 py-2 text-sm font-medium transition rounded-lg ${
-                currentPath === '/' ? 'text-[#351A76] font-semibold bg-[#F3E8F8]' : 'text-[#6B6B80] hover:text-[#24243A] hover:bg-[#F5F5F7]'
+                currentPath === '/' ? 'text-navy font-semibold bg-blue-ice' : 'text-muted hover:text-ink hover:bg-surface'
               }`}
             >
               Home
@@ -142,16 +142,16 @@ export const Header: React.FC<HeaderProps> = ({
               <button
                 type="button"
                 className={`flex items-center gap-1 px-3 py-2 text-sm font-medium rounded-lg transition ${
-                  servicesDropdownOpen ? 'text-[#351A76] bg-[#F3E8F8]' : 'text-[#6B6B80] hover:text-[#24243A] hover:bg-[#F5F5F7]'
+                  servicesDropdownOpen ? 'text-navy bg-blue-ice' : 'text-muted hover:text-ink hover:bg-surface'
                 }`}
               >
                 <span>Services</span>
-                <ChevronDown className={`w-3.5 h-3.5 transition-transform ${servicesDropdownOpen ? 'rotate-180 text-[#351A76]' : ''}`} />
+                <ChevronDown className={`w-3.5 h-3.5 transition-transform ${servicesDropdownOpen ? 'rotate-180 text-navy' : ''}`} />
               </button>
 
               {servicesDropdownOpen && (
-                <div className="absolute top-full left-0 w-84 bg-white rounded-2xl shadow-xl border border-[#E6E3ED] py-2 animate-in fade-in slide-in-from-top-2 z-50">
-                  <div className="px-4 py-2 text-[10px] font-bold uppercase tracking-wider text-[#6B6B80] border-b border-[#E6E3ED]">
+                <div className="absolute top-full left-0 w-84 bg-white rounded-2xl shadow-xl border border-line py-2 animate-in fade-in slide-in-from-top-2 z-50">
+                  <div className="px-4 py-2 text-[10px] font-bold uppercase tracking-wider text-muted border-b border-line">
                     Agreement & Registration Services
                   </div>
                   {SERVICES_LIST.map((svc) => (
@@ -162,23 +162,23 @@ export const Header: React.FC<HeaderProps> = ({
                         e.preventDefault();
                         handleLinkClick(svc.path);
                       }}
-                      className="block px-4 py-2.5 text-xs font-medium text-[#24243A] hover:bg-[#F3E8F8] hover:text-[#351A76] transition"
+                      className="block px-4 py-2.5 text-xs font-medium text-ink hover:bg-blue-ice hover:text-navy transition"
                     >
                       <div className="font-semibold text-sm">{svc.shortTitle}</div>
-                      <div className="text-[11px] text-[#6B6B80] line-clamp-1">{svc.tagline}</div>
+                      <div className="text-[11px] text-muted line-clamp-1">{svc.tagline}</div>
                     </a>
                   ))}
-                  <div className="p-2 border-t border-[#E6E3ED] bg-[#F5F5F7] mt-1 rounded-b-xl">
+                  <div className="p-2 border-t border-line bg-surface mt-1 rounded-b-xl">
                     <a
                       href="/stamp-duty-registration-fees/"
                       onClick={(e) => {
                         e.preventDefault();
                         handleLinkClick('/stamp-duty-registration-fees/');
                       }}
-                      className="flex items-center justify-between text-xs font-semibold text-[#351A76] hover:text-[#22214F] p-2 rounded-lg hover:bg-[#F3E8F8] transition"
+                      className="flex items-center justify-between text-xs font-semibold text-navy hover:text-navy p-2 rounded-lg hover:bg-blue-ice transition"
                     >
                       <span className="flex items-center gap-2">
-                        <Calculator className="w-4 h-4 text-[#FF3154]" />
+                        <Calculator className="w-4 h-4 text-brand" />
                         Stamp Duty Calculator
                       </span>
                       <ArrowRight className="w-3.5 h-3.5" />
@@ -197,16 +197,16 @@ export const Header: React.FC<HeaderProps> = ({
               <button
                 type="button"
                 className={`flex items-center gap-1 px-3 py-2 text-sm font-medium rounded-lg transition ${
-                  locationsDropdownOpen ? 'text-[#351A76] bg-[#F3E8F8]' : 'text-[#6B6B80] hover:text-[#24243A] hover:bg-[#F5F5F7]'
+                  locationsDropdownOpen ? 'text-navy bg-blue-ice' : 'text-muted hover:text-ink hover:bg-surface'
                 }`}
               >
                 <span>Service Areas</span>
-                <ChevronDown className={`w-3.5 h-3.5 transition-transform ${locationsDropdownOpen ? 'rotate-180 text-[#351A76]' : ''}`} />
+                <ChevronDown className={`w-3.5 h-3.5 transition-transform ${locationsDropdownOpen ? 'rotate-180 text-navy' : ''}`} />
               </button>
 
               {locationsDropdownOpen && (
-                <div className="absolute top-full -left-12 w-88 bg-white rounded-2xl shadow-xl border border-[#E6E3ED] p-3 animate-in fade-in slide-in-from-top-2 z-50">
-                  <div className="text-[10px] font-bold uppercase tracking-wider text-[#6B6B80] pb-2 border-b border-[#E6E3ED] mb-2 flex items-center justify-between">
+                <div className="absolute top-full -left-12 w-88 bg-white rounded-2xl shadow-xl border border-line p-3 animate-in fade-in slide-in-from-top-2 z-50">
+                  <div className="text-[10px] font-bold uppercase tracking-wider text-muted pb-2 border-b border-line mb-2 flex items-center justify-between">
                     <span>Supported Maharashtra Hubs</span>
                     <a 
                       href="/service-areas/"
@@ -214,7 +214,7 @@ export const Header: React.FC<HeaderProps> = ({
                         e.preventDefault();
                         handleLinkClick('/service-areas/');
                       }}
-                      className="text-[#FF3154] hover:underline font-semibold"
+                      className="text-brand hover:underline font-semibold"
                     >
                       All Areas →
                     </a>
@@ -228,9 +228,9 @@ export const Header: React.FC<HeaderProps> = ({
                           e.preventDefault();
                           handleLinkClick(loc.path);
                         }}
-                        className="flex items-center gap-1.5 px-2.5 py-2 rounded-lg text-xs text-[#24243A] hover:bg-[#F3E8F8] hover:text-[#351A76] transition font-medium"
+                        className="flex items-center gap-1.5 px-2.5 py-2 rounded-lg text-xs text-ink hover:bg-blue-ice hover:text-navy transition font-medium"
                       >
-                        <MapPin className="w-3.5 h-3.5 text-[#FF3154] shrink-0" />
+                        <MapPin className="w-3.5 h-3.5 text-brand shrink-0" />
                         <span className="truncate">{loc.name}</span>
                       </a>
                     ))}
@@ -246,7 +246,7 @@ export const Header: React.FC<HeaderProps> = ({
                 handleLinkClick('/blog/');
               }}
               className={`px-3 py-2 text-sm font-medium transition rounded-lg ${
-                currentPath.startsWith('/blog') ? 'text-[#351A76] font-semibold bg-[#F3E8F8]' : 'text-[#6B6B80] hover:text-[#24243A] hover:bg-[#F5F5F7]'
+                currentPath.startsWith('/blog') ? 'text-navy font-semibold bg-blue-ice' : 'text-muted hover:text-ink hover:bg-surface'
               }`}
             >
               Blog & Guides
@@ -259,7 +259,7 @@ export const Header: React.FC<HeaderProps> = ({
                 handleLinkClick('/faqs/');
               }}
               className={`px-3 py-2 text-sm font-medium transition rounded-lg ${
-                currentPath === '/faqs/' ? 'text-[#351A76] font-semibold bg-[#F3E8F8]' : 'text-[#6B6B80] hover:text-[#24243A] hover:bg-[#F5F5F7]'
+                currentPath === '/faqs/' ? 'text-navy font-semibold bg-blue-ice' : 'text-muted hover:text-ink hover:bg-surface'
               }`}
             >
               FAQs
@@ -272,7 +272,7 @@ export const Header: React.FC<HeaderProps> = ({
                 handleLinkClick('/about/');
               }}
               className={`px-3 py-2 text-sm font-medium transition rounded-lg ${
-                currentPath === '/about/' ? 'text-[#351A76] font-semibold bg-[#F3E8F8]' : 'text-[#6B6B80] hover:text-[#24243A] hover:bg-[#F5F5F7]'
+                currentPath === '/about/' ? 'text-navy font-semibold bg-blue-ice' : 'text-muted hover:text-ink hover:bg-surface'
               }`}
             >
               About
@@ -285,7 +285,7 @@ export const Header: React.FC<HeaderProps> = ({
                 handleLinkClick('/contact/');
               }}
               className={`px-3 py-2 text-sm font-medium transition rounded-lg ${
-                currentPath === '/contact/' ? 'text-[#351A76] font-semibold bg-[#F3E8F8]' : 'text-[#6B6B80] hover:text-[#24243A] hover:bg-[#F5F5F7]'
+                currentPath === '/contact/' ? 'text-navy font-semibold bg-blue-ice' : 'text-muted hover:text-ink hover:bg-surface'
               }`}
             >
               Contact
@@ -296,7 +296,7 @@ export const Header: React.FC<HeaderProps> = ({
           <div className="hidden sm:flex items-center gap-3 shrink-0">
             <button
               onClick={() => onOpenModal()}
-              className="px-4 py-2 text-xs font-semibold text-[#24243A] hover:text-[#351A76] border border-[#E6E3ED] rounded-xl hover:bg-[#F3E8F8] transition"
+              className="px-4 py-2 text-xs font-semibold text-ink hover:text-navy border border-line rounded-xl hover:bg-blue-ice transition"
             >
               Quick Enquiry
             </button>
@@ -306,7 +306,7 @@ export const Header: React.FC<HeaderProps> = ({
               target={isConfigured ? "_blank" : undefined}
               rel={isConfigured ? "noopener noreferrer" : undefined}
               onClick={handleWhatsAppClick}
-              className="flex items-center gap-2 px-4 py-2.5 bg-[#FF3154] hover:bg-[#E02646] text-white text-xs font-semibold rounded-xl shadow-xs transition active:scale-[0.98]"
+              className="flex items-center gap-2 px-4 py-2.5 bg-brand hover:bg-brand-hover text-white text-xs font-semibold rounded-xl shadow-xs transition active:scale-[0.98]"
             >
               <MessageSquare className="w-4 h-4 fill-current" />
               <span>WhatsApp Us</span>
@@ -316,7 +316,7 @@ export const Header: React.FC<HeaderProps> = ({
           {/* Mobile Menu Hamburger Button */}
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="lg:hidden shrink-0 p-2 text-[#24243A] hover:text-[#351A76] rounded-xl hover:bg-[#F5F5F7] transition"
+            className="lg:hidden shrink-0 p-2 text-ink hover:text-navy rounded-xl hover:bg-surface transition"
             aria-label="Toggle Navigation Menu"
             aria-expanded={mobileMenuOpen}
           >
@@ -327,14 +327,14 @@ export const Header: React.FC<HeaderProps> = ({
 
       {/* Mobile Drawer */}
       {mobileMenuOpen && (
-        <div className="lg:hidden bg-white border-b border-[#E6E3ED] px-4 py-4 space-y-4 animate-in slide-in-from-top max-h-[85vh] overflow-y-auto">
-          <div className="grid grid-cols-2 gap-2 pb-3 border-b border-[#E6E3ED]">
+        <div className="lg:hidden bg-white border-b border-line px-4 py-4 space-y-4 animate-in slide-in-from-top max-h-[85vh] overflow-y-auto">
+          <div className="grid grid-cols-2 gap-2 pb-3 border-b border-line">
             <button
               onClick={() => {
                 setMobileMenuOpen(false);
                 onOpenModal();
               }}
-              className="w-full py-2.5 px-3 bg-[#22214F] text-white rounded-xl text-xs font-semibold text-center"
+              className="w-full py-2.5 px-3 bg-navy text-white rounded-xl text-xs font-semibold text-center"
             >
               Enquiry Form
             </button>
@@ -343,7 +343,7 @@ export const Header: React.FC<HeaderProps> = ({
               target={isConfigured ? "_blank" : undefined}
               rel={isConfigured ? "noopener noreferrer" : undefined}
               onClick={handleWhatsAppClick}
-              className="w-full py-2.5 px-3 bg-[#FF3154] hover:bg-[#E02646] text-white rounded-xl text-xs font-semibold text-center flex items-center justify-center gap-1.5"
+              className="w-full py-2.5 px-3 bg-brand hover:bg-brand-hover text-white rounded-xl text-xs font-semibold text-center flex items-center justify-center gap-1.5"
             >
               <MessageSquare className="w-4 h-4 fill-current" />
               <span>WhatsApp</span>
@@ -357,13 +357,13 @@ export const Header: React.FC<HeaderProps> = ({
                 e.preventDefault();
                 handleLinkClick('/');
               }}
-              className="block px-3 py-2 rounded-xl text-sm font-semibold text-[#24243A] hover:bg-[#F5F5F7]"
+              className="block px-3 py-2 rounded-xl text-sm font-semibold text-ink hover:bg-surface"
             >
               Home
             </a>
 
             <div className="pt-2">
-              <span className="block px-3 py-1 text-[11px] font-bold text-[#6B6B80] uppercase tracking-wider">
+              <span className="block px-3 py-1 text-[11px] font-bold text-muted uppercase tracking-wider">
                 Services
               </span>
               {SERVICES_LIST.map((svc) => (
@@ -374,7 +374,7 @@ export const Header: React.FC<HeaderProps> = ({
                     e.preventDefault();
                     handleLinkClick(svc.path);
                   }}
-                  className="block px-3 py-2 text-xs font-medium text-[#24243A] hover:bg-[#F3E8F8] rounded-lg"
+                  className="block px-3 py-2 text-xs font-medium text-ink hover:bg-blue-ice rounded-lg"
                 >
                   {svc.shortTitle}
                 </a>
@@ -383,7 +383,7 @@ export const Header: React.FC<HeaderProps> = ({
 
             <div className="pt-2">
               <div className="flex items-center justify-between px-3 py-1">
-                <span className="text-[11px] font-bold text-[#6B6B80] uppercase tracking-wider">
+                <span className="text-[11px] font-bold text-muted uppercase tracking-wider">
                   Service Areas
                 </span>
                 <a
@@ -392,7 +392,7 @@ export const Header: React.FC<HeaderProps> = ({
                     e.preventDefault();
                     handleLinkClick('/service-areas/');
                   }}
-                  className="text-xs text-[#FF3154] font-semibold"
+                  className="text-xs text-brand font-semibold"
                 >
                   All Hubs →
                 </a>
@@ -406,7 +406,7 @@ export const Header: React.FC<HeaderProps> = ({
                       e.preventDefault();
                       handleLinkClick(loc.path);
                     }}
-                    className="block px-2.5 py-1.5 text-xs text-[#6B6B80] hover:text-[#351A76] hover:bg-[#F3E8F8] rounded-lg"
+                    className="block px-2.5 py-1.5 text-xs text-muted hover:text-navy hover:bg-blue-ice rounded-lg"
                   >
                     {loc.name}
                   </a>
@@ -414,14 +414,14 @@ export const Header: React.FC<HeaderProps> = ({
               </div>
             </div>
 
-            <div className="pt-3 border-t border-[#E6E3ED] space-y-1">
+            <div className="pt-3 border-t border-line space-y-1">
               <a
                 href="/blog/"
                 onClick={(e) => {
                   e.preventDefault();
                   handleLinkClick('/blog/');
                 }}
-                className="block px-3 py-2 rounded-xl text-sm font-semibold text-[#351A76] hover:bg-[#F3E8F8]"
+                className="block px-3 py-2 rounded-xl text-sm font-semibold text-navy hover:bg-blue-ice"
               >
                 Blog & Knowledge Base (120+ Topics)
               </a>
@@ -431,7 +431,7 @@ export const Header: React.FC<HeaderProps> = ({
                   e.preventDefault();
                   handleLinkClick('/stamp-duty-registration-fees/');
                 }}
-                className="block px-3 py-2 rounded-xl text-sm font-semibold text-[#24243A] hover:bg-[#F5F5F7]"
+                className="block px-3 py-2 rounded-xl text-sm font-semibold text-ink hover:bg-surface"
               >
                 Stamp Duty Calculator
               </a>
@@ -441,7 +441,7 @@ export const Header: React.FC<HeaderProps> = ({
                   e.preventDefault();
                   handleLinkClick('/faqs/');
                 }}
-                className="block px-3 py-2 rounded-xl text-sm font-semibold text-[#24243A] hover:bg-[#F5F5F7]"
+                className="block px-3 py-2 rounded-xl text-sm font-semibold text-ink hover:bg-surface"
               >
                 Frequently Asked Questions
               </a>
@@ -451,7 +451,7 @@ export const Header: React.FC<HeaderProps> = ({
                   e.preventDefault();
                   handleLinkClick('/about/');
                 }}
-                className="block px-3 py-2 rounded-xl text-sm font-semibold text-[#24243A] hover:bg-[#F5F5F7]"
+                className="block px-3 py-2 rounded-xl text-sm font-semibold text-ink hover:bg-surface"
               >
                 About Us
               </a>
@@ -461,7 +461,7 @@ export const Header: React.FC<HeaderProps> = ({
                   e.preventDefault();
                   handleLinkClick('/keywords/');
                 }}
-                className="block px-3 py-2 rounded-xl text-sm font-semibold text-[#24243A] hover:bg-[#F5F5F7]"
+                className="block px-3 py-2 rounded-xl text-sm font-semibold text-ink hover:bg-surface"
               >
                 Keywords Directory (6,300+ Queries)
               </a>
@@ -471,7 +471,7 @@ export const Header: React.FC<HeaderProps> = ({
                   e.preventDefault();
                   handleLinkClick('/contact/');
                 }}
-                className="block px-3 py-2 rounded-xl text-sm font-semibold text-[#24243A] hover:bg-[#F5F5F7]"
+                className="block px-3 py-2 rounded-xl text-sm font-semibold text-ink hover:bg-surface"
               >
                 Contact
               </a>

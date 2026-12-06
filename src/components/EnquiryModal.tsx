@@ -65,17 +65,17 @@ export const EnquiryModal: React.FC<EnquiryModalProps> = ({
   const waConfig = getWhatsAppUrl(formattedWhatsAppText);
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#22214F]/70 backdrop-blur-xs transition-opacity animate-in fade-in">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-navy/70 backdrop-blur-xs transition-opacity animate-in fade-in">
       <div 
         role="dialog"
         aria-modal="true"
         aria-labelledby="enquiry-modal-title"
-        className="relative w-full max-w-lg bg-white rounded-2xl shadow-2xl border border-[#E6E3ED] overflow-hidden"
+        className="relative w-full max-w-lg bg-white rounded-2xl shadow-2xl border border-line overflow-hidden"
       >
         {/* Header */}
-        <div className="bg-gradient-to-r from-[#22214F] to-[#351A76] text-white px-6 py-5 flex items-center justify-between border-b border-[#B8A0FF]/30">
+        <div className="bg-navy text-white px-6 py-5 flex items-center justify-between border-b border-blue-soft/30">
           <div>
-            <span className="text-[11px] font-bold uppercase tracking-wider text-[#B8A0FF] block">Assistance Request</span>
+            <span className="text-[11px] font-bold uppercase tracking-wider text-blue-soft block">Assistance Request</span>
             <h3 id="enquiry-modal-title" className="text-lg font-bold text-white">Contact Maha Legal Services</h3>
           </div>
           <button
@@ -91,11 +91,11 @@ export const EnquiryModal: React.FC<EnquiryModalProps> = ({
         <div className="p-6 max-h-[80vh] overflow-y-auto">
           {isSubmitted ? (
             <div className="py-6 text-center space-y-4">
-              <div className="w-12 h-12 bg-[#F3E8F8] text-[#351A76] rounded-full flex items-center justify-center mx-auto">
+              <div className="w-12 h-12 bg-blue-ice text-navy rounded-full flex items-center justify-center mx-auto">
                 <CheckCircle2 className="w-6 h-6" />
               </div>
-              <h4 className="text-lg font-bold text-[#24243A]">Enquiry Ready to Connect</h4>
-              <p className="text-xs text-[#6B6B80] leading-relaxed max-w-sm mx-auto">
+              <h4 className="text-lg font-bold text-ink">Enquiry Ready to Connect</h4>
+              <p className="text-xs text-muted leading-relaxed max-w-sm mx-auto">
                 Thank you, <strong>{name}</strong>. Your enquiry details have been prepared. Connect directly with our team on WhatsApp for instant guidance.
               </p>
 
@@ -105,24 +105,24 @@ export const EnquiryModal: React.FC<EnquiryModalProps> = ({
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => trackEvent('whatsapp_click', { source: 'modal_submit_success' })}
-                  className="inline-flex items-center justify-center gap-2 w-full py-3.5 px-4 bg-[#FF3154] hover:bg-[#E02646] text-white font-semibold text-sm rounded-xl shadow-xs transition active:scale-[0.98]"
+                  className="inline-flex items-center justify-center gap-2 w-full py-3.5 px-4 bg-brand hover:bg-brand-hover text-white font-semibold text-sm rounded-xl shadow-xs transition active:scale-[0.98]"
                 >
                   <MessageSquare className="w-4 h-4 fill-current" />
                   <span>Start WhatsApp Chat Now</span>
                 </a>
               ) : (
-                <div className="p-4 bg-[#F5F5F7] rounded-xl border border-[#E6E3ED] text-left text-xs text-[#24243A] space-y-2">
-                  <div className="flex items-center gap-2 font-bold text-[#351A76]">
-                    <AlertCircle className="w-4 h-4 text-[#351A76] shrink-0" />
+                <div className="p-4 bg-surface rounded-xl border border-line text-left text-xs text-ink space-y-2">
+                  <div className="flex items-center gap-2 font-bold text-navy">
+                    <AlertCircle className="w-4 h-4 text-navy shrink-0" />
                     <span>WhatsApp Number Configuration Notice</span>
                   </div>
                   <p>
                     Verified business WhatsApp number is available in <code className="bg-white px-1 py-0.5 rounded font-mono">src/config/business.ts</code>.
                   </p>
-                  <p className="text-[#6B6B80]">
+                  <p className="text-muted">
                     <strong>Prepared Enquiry Text:</strong>
                     <br />
-                    <span className="font-mono text-[11px] block mt-1 p-2 bg-white rounded-lg border border-[#E6E3ED] whitespace-pre-wrap">
+                    <span className="font-mono text-[11px] block mt-1 p-2 bg-white rounded-lg border border-line whitespace-pre-wrap">
                       {formattedWhatsAppText}
                     </span>
                   </p>
@@ -132,7 +132,7 @@ export const EnquiryModal: React.FC<EnquiryModalProps> = ({
               <button
                 type="button"
                 onClick={onClose}
-                className="text-xs text-[#6B6B80] hover:text-[#24243A] underline block mx-auto pt-2"
+                className="text-xs text-muted hover:text-ink underline block mx-auto pt-2"
               >
                 Close Window
               </button>
@@ -147,7 +147,7 @@ export const EnquiryModal: React.FC<EnquiryModalProps> = ({
               )}
 
               <div>
-                <label className="block text-xs font-semibold text-[#24243A] uppercase tracking-wider mb-1">
+                <label className="block text-xs font-semibold text-ink uppercase tracking-wider mb-1">
                   Your Full Name *
                 </label>
                 <input
@@ -156,13 +156,13 @@ export const EnquiryModal: React.FC<EnquiryModalProps> = ({
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="e.g. Rajesh Sharma"
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#E6E3ED] focus:border-[#351A76] focus:ring-1 focus:ring-[#351A76] text-sm outline-none"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-line focus:border-navy focus:ring-1 focus:ring-navy text-sm outline-none"
                 />
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-semibold text-[#24243A] uppercase tracking-wider mb-1">
+                  <label className="block text-xs font-semibold text-ink uppercase tracking-wider mb-1">
                     Mobile Phone Number *
                   </label>
                   <input
@@ -171,18 +171,18 @@ export const EnquiryModal: React.FC<EnquiryModalProps> = ({
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                     placeholder="10-digit number"
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#E6E3ED] focus:border-[#351A76] focus:ring-1 focus:ring-[#351A76] text-sm outline-none"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-line focus:border-navy focus:ring-1 focus:ring-navy text-sm outline-none"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-[#24243A] uppercase tracking-wider mb-1">
+                  <label className="block text-xs font-semibold text-ink uppercase tracking-wider mb-1">
                     You Are The:
                   </label>
                   <select
                     value={role}
                     onChange={(e) => setRole(e.target.value as 'Owner' | 'Tenant' | 'Representative')}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#E6E3ED] focus:border-[#351A76] focus:ring-1 focus:ring-[#351A76] text-sm outline-none bg-white"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-line focus:border-navy focus:ring-1 focus:ring-navy text-sm outline-none bg-white"
                   >
                     <option value="Owner">Property Owner (Licensor)</option>
                     <option value="Tenant">Tenant (Licensee)</option>
@@ -193,13 +193,13 @@ export const EnquiryModal: React.FC<EnquiryModalProps> = ({
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-semibold text-[#24243A] uppercase tracking-wider mb-1">
+                  <label className="block text-xs font-semibold text-ink uppercase tracking-wider mb-1">
                     Service Required
                   </label>
                   <select
                     value={service}
                     onChange={(e) => setService(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#E6E3ED] focus:border-[#351A76] focus:ring-1 focus:ring-[#351A76] text-sm outline-none bg-white"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-line focus:border-navy focus:ring-1 focus:ring-navy text-sm outline-none bg-white"
                   >
                     <option value="Leave & License Agreement">Leave & License Agreement</option>
                     <option value="Residential Rental Agreement">Residential Rental Agreement</option>
@@ -212,7 +212,7 @@ export const EnquiryModal: React.FC<EnquiryModalProps> = ({
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-[#24243A] uppercase tracking-wider mb-1">
+                  <label className="block text-xs font-semibold text-ink uppercase tracking-wider mb-1">
                     Property Location / Area
                   </label>
                   <input
@@ -220,13 +220,13 @@ export const EnquiryModal: React.FC<EnquiryModalProps> = ({
                     value={location}
                     onChange={(e) => setLocation(e.target.value)}
                     placeholder="e.g. Naigaon, Borivali, Thane"
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#E6E3ED] focus:border-[#351A76] focus:ring-1 focus:ring-[#351A76] text-sm outline-none"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-line focus:border-navy focus:ring-1 focus:ring-navy text-sm outline-none"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-[#24243A] uppercase tracking-wider mb-1">
+                <label className="block text-xs font-semibold text-ink uppercase tracking-wider mb-1">
                   Additional Details (Optional)
                 </label>
                 <textarea
@@ -234,11 +234,11 @@ export const EnquiryModal: React.FC<EnquiryModalProps> = ({
                   value={notes}
                   onChange={(e) => setNotes(e.target.value)}
                   placeholder="Monthly rent, deposit amount, preferred appointment date, etc."
-                  className="w-full px-3.5 py-2 rounded-xl border border-[#E6E3ED] focus:border-[#351A76] focus:ring-1 focus:ring-[#351A76] text-sm outline-none resize-none"
+                  className="w-full px-3.5 py-2 rounded-xl border border-line focus:border-navy focus:ring-1 focus:ring-navy text-sm outline-none resize-none"
                 />
               </div>
 
-              <p className="text-[11px] text-[#6B6B80] leading-normal">
+              <p className="text-[11px] text-muted leading-normal">
                 By submitting, you agree to receive assistance regarding your rental agreement documentation. No government Aadhaar biometric data or PAN credentials are collected here.
               </p>
 
@@ -246,13 +246,13 @@ export const EnquiryModal: React.FC<EnquiryModalProps> = ({
                 <button
                   type="button"
                   onClick={onClose}
-                  className="px-4 py-2.5 text-xs font-medium text-[#6B6B80] hover:text-[#24243A] rounded-xl hover:bg-[#F5F5F7] transition"
+                  className="px-4 py-2.5 text-xs font-medium text-muted hover:text-ink rounded-xl hover:bg-surface transition"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="inline-flex items-center gap-2 px-6 py-2.5 bg-[#FF3154] hover:bg-[#E02646] text-white font-semibold text-xs rounded-xl shadow-xs transition active:scale-[0.98]"
+                  className="inline-flex items-center gap-2 px-6 py-2.5 bg-brand hover:bg-brand-hover text-white font-semibold text-xs rounded-xl shadow-xs transition active:scale-[0.98]"
                 >
                   <Send className="w-3.5 h-3.5" />
                   <span>Submit & Connect</span>
